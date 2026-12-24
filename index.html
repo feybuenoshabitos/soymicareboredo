@@ -7,10 +7,10 @@
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://febuenoshabitos.com/">
 <script>
-  // Lleva cada dirección de soymicareboredo.com a la misma en febuenoshabitos.com (por ejemplo /notas)
-  // y conserva de dónde venía la persona, para las visitas que se ven en /notas
+  // Lleva cada dirección de soymicareboredo.com a la misma en febuenoshabitos.com (por ejemplo /central)
+  // y conserva de dónde venía la persona, para las visitas que se ven en /central
   var q = new URLSearchParams(location.search);
-  try { var de = new URL(document.referrer).hostname; if (de && !/soymicareboredo|febuenoshabitos/.test(de) && !q.has('utm_source') && location.pathname.indexOf('/notas') !== 0) q.set('utm_source', de); } catch (e) {}
+  try { var de = new URL(document.referrer).hostname; if (de && !/soymicareboredo|febuenoshabitos/.test(de) && !q.has('utm_source') && !/^\/(notas|central)/.test(location.pathname)) q.set('utm_source', de); } catch (e) {}
   q = q.toString();
   location.replace('https://febuenoshabitos.com' + location.pathname + (q ? '?' + q : '') + location.hash);
 </script>
