@@ -8,7 +8,11 @@
 <link rel="canonical" href="https://febuenoshabitos.com/">
 <script>
   // Lleva cada dirección de soymicareboredo.com a la misma en febuenoshabitos.com (por ejemplo /notas)
-  location.replace('https://febuenoshabitos.com' + location.pathname + location.search + location.hash);
+  // y conserva de dónde venía la persona, para las visitas que se ven en /notas
+  var q = new URLSearchParams(location.search);
+  try { var de = new URL(document.referrer).hostname; if (de && !/soymicareboredo|febuenoshabitos/.test(de) && !q.has('utm_source') && location.pathname.indexOf('/notas') !== 0) q.set('utm_source', de); } catch (e) {}
+  q = q.toString();
+  location.replace('https://febuenoshabitos.com' + location.pathname + (q ? '?' + q : '') + location.hash);
 </script>
 <meta http-equiv="refresh" content="0; url=https://febuenoshabitos.com/">
 <style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#F6F8FC;color:#0A1535;font:16px/1.5 system-ui,sans-serif;text-align:center;padding:24px}a{color:#1450F5}</style>
